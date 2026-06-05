@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 Premium Pastry Creams & Fillings</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0C0C;
+    --bg2: #141414;
+    --bg3: #1C1C1C;
+    --white: #F0EDE8;
+    --white-dim: #A8A49E;
+    --white-faint: #5A5650;
+    --line: rgba(255,255,255,0.07);
+    --line2: rgba(255,255,255,0.12);
+    --accent: #E8E0D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    background: var(--bg2);
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  header h1 em {
+    color: var(--white-dim);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .header-sub {
+    font-size: 1rem;
+    color: var(--white-faint);
+    margin-top: 0.8rem;
+    font-style: italic;
+    font-weight: 300;
+  }
+  .header-line {
+    width: 40px;
+    height: 1px;
+    background: var(--white-faint);
+    margin: 1.5rem auto 0;
+  }
+
+  .index-section {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .recipe-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .recipe-card:hover { background: var(--bg3); }
+  .recipe-card:hover .card-arrow { opacity: 1; }
+
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--white-faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .card-origin {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--white-faint);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.6rem;
+  }
+  .card-desc {
+    font-size: 0.83rem;
+    color: var(--white-dim);
+    line-height: 1.5;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+  .card-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--bg3);
+    color: var(--white-faint);
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--line2);
+  }
+  .card-arrow {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+    color: var(--white-dim);
+  }
+
+  #detail-view { display: none; min-height: 100vh; }
+
+  .detail-header {
+    background: var(--bg2);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .back-btn {
+    background: none;
+    border: 1px solid var(--line2);
+    color: var(--white-dim);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .back-btn:hover { border-color: var(--white); color: var(--white); }
+
+  .detail-header-info { flex: 1; }
+  .detail-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--white-faint);
+    letter-spacing: 0.3em;
+    margin-bottom: 0.4rem;
+  }
+  .detail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2.1rem);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .detail-desc {
+    font-style: italic;
+    color: var(--white-dim);
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+  }
+
+  .detail-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+  }
+  @media(max-width:700px) { .detail-body { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .ingredients-panel h3, .steps-panel h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 1.2rem;
+  }
+  .servings-control {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding: 0.8rem;
+    background: var(--bg2);
+    border: 1px solid var(--line);
+  }
+  .servings-control label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    flex: 1;
+  }
+  .servings-btn {
+    background: var(--bg3);
+    color: var(--white);
+    border: 1px solid var(--line2);
+    width: 28px; height: 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .servings-btn:hover { background: var(--white); color: var(--bg); }
+  #servings-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-width: 30px;
+    text-align: center;
+    color: var(--white);
+  }
+
+  .ingredient-list { list-style: none; }
+  .ingredient-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    gap: 1rem;
+  }
+  .ingredient-item:last-child { border-bottom: none; }
+  .ing-name { font-size: 0.9rem; color: var(--white-dim); flex: 1; line-height: 1.4; }
+  .ing-amount {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--white);
+    font-weight: 500;
+    white-space: nowrap;
+    background: var(--bg2);
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--line);
+  }
+
+  .notes-box {
+    margin-top: 1.5rem;
+    background: var(--bg2);
+    padding: 1.2rem;
+    border: 1px solid var(--line);
+  }
+  .notes-box h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 0.8rem;
+  }
+  .notes-box p { font-size: 0.82rem; color: var(--white-faint); line-height: 1.65; font-style: italic; }
+
+  .step-item {
+    border: 1px solid var(--line);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step-item.active { border-color: var(--line2); }
+  .step-item.done { opacity: 0.45; }
+  .step-item.done .step-num { color: #5a9; }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    background: var(--bg2);
+    transition: background 0.15s;
+  }
+  .step-item.active .step-header { background: var(--bg3); }
+
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--bg3);
+    color: var(--white-dim);
+    border: 1px solid var(--line2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .step-title-text { flex: 1; font-weight: 600; font-size: 0.92rem; color: var(--white); line-height: 1.3; }
+  .step-item.done .step-title-text { text-decoration: line-through; color: var(--white-faint); }
+  .timer-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--white-faint);
+    white-space: nowrap;
+    border: 1px solid var(--line);
+    padding: 0.1rem 0.4rem;
+  }
+
+  .step-body {
+    padding: 0.9rem 1rem 1rem 3.5rem;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    display: none;
+  }
+  .step-item.active .step-body { display: block; }
+  .step-body p { font-size: 0.9rem; line-height: 1.65; color: var(--white-dim); margin-bottom: 1rem; }
+  .step-body p .temp { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 0.82rem; }
+
+  .timer-section {
+    background: var(--bg2);
+    border: 1px solid var(--line2);
+    padding: 1rem;
+    text-align: center;
+  }
+  .timer-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 2.2rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    margin: 0.3rem 0;
+    font-weight: 300;
+  }
+  .timer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.52rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--white-faint);
+    margin-bottom: 0.8rem;
+  }
+  .timer-controls { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+  .timer-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line2);
+    background: none;
+    color: var(--white-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .timer-btn:hover, .timer-btn.primary { background: var(--white); border-color: var(--white); color: var(--bg); }
+  .timer-btn.danger:hover { border-color: #c85050; color: #c85050; }
+  .timer-progress { height: 2px; background: var(--line2); margin-top: 0.8rem; overflow: hidden; }
+  .timer-progress-bar { height: 100%; background: var(--white); width: 0%; transition: width 1s linear; }
+
+  .step-done-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.2rem;
+    background: none;
+    color: var(--white-faint);
+    border: 1px solid var(--line2);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: block;
+    margin-top: 0.8rem;
+  }
+  .step-done-btn:hover { border-color: #5a9; color: #5a9; }
+
+  .recipe-nav {
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 1.5rem 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .recipe-nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    background: none;
+    color: var(--white-faint);
+    border: 1px solid var(--line2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .recipe-nav-btn:hover { border-color: var(--white); color: var(--white); }
+  .recipe-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--white);
+    color: var(--bg);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.8rem 1.5rem;
+    z-index: 1000;
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    white-space: nowrap;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  footer {
+    background: var(--bg2);
+    text-align: center;
+    padding: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    color: var(--white-faint);
+    text-transform: uppercase;
+    border-top: 1px solid var(--line);
+  }
+  @media(max-width:600px) {
+    .detail-body { padding: 1.5rem 1rem; }
+    .recipe-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="index-view">
+  <header>
+    <div class="header-label">Professional Pastry — MOF Standard</div>
+    <h1>15 Premium <em>Pastry Creams</em> & Fillings</h1>
+    <div class="header-sub">15 formulas, full technique, live timers & scaling</div>
+    <div class="header-line"></div>
+  </header>
+  <section class="index-section">
+    <div class="section-title">Select a recipe</div>
+    <div class="recipe-grid" id="recipe-grid"></div>
+  </section>
+</div>
+
+<div id="detail-view">
+  <div class="detail-header">
+    <button class="back-btn" onclick="showIndex()">← Back</button>
+    <div class="detail-header-info">
+      <div class="detail-num" id="d-num"></div>
+      <div class="detail-title" id="d-title"></div>
+      <div class="detail-desc" id="d-desc"></div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="ingredients-panel">
+      <h3>Ingredients</h3>
+      <div class="servings-control">
+        <label>Batch ×</label>
+        <button class="servings-btn" onclick="changeServings(-1)">−</button>
+        <span id="servings-val">1</span>
+        <button class="servings-btn" onclick="changeServings(1)">+</button>
+      </div>
+      <ul class="ingredient-list" id="ing-list"></ul>
+      <div class="notes-box" id="notes-box" style="display:none">
+        <h4>Chef's Notes</h4>
+        <p id="notes-text"></p>
+      </div>
+    </div>
+    <div class="steps-panel">
+      <h3>Method</h3>
+      <div id="steps-list"></div>
+    </div>
+  </div>
+  <div class="recipe-nav">
+    <button class="recipe-nav-btn" id="prev-btn" onclick="navigateRecipe(-1)">← Previous</button>
+    <button class="recipe-nav-btn" id="next-btn" onclick="navigateRecipe(1)">Next →</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<footer>15 Premium Pastry Creams & Fillings — ΛИG3LO · MOF Standard</footer>
+
+<script>
+const RECIPES = [
+  {
+    num:"01", title:"Vanilla Crémeux", origin:"Replaces classic pastry cream", tag:"Base",
+    desc:"Pourable crème brûlée texture. No starch, no \"glue\" effect, natural gloss.",
+    fullDesc:"The mother filling. Pourable crème brûlée texture, no visible starch, no glue effect, natural gloss.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Whole milk",amount:0.85,unit:"cup"},
+      {name:"35% heavy cream",amount:0.65,unit:"cup"},
+      {name:"Tahiti vanilla beans (24h cold infusion)",amount:2,unit:""},
+      {name:"Egg yolks (large)",amount:4,unit:""},
+      {name:"Sugar",amount:2,unit:"oz"},
+      {name:"Cornstarch (bare minimum)",amount:1.5,unit:"tbsp"},
+      {name:"200-bloom gelatin",amount:1.5,unit:"sheets"},
+    ],
+    steps:[
+      {title:"Cold-infuse the vanilla (24h)",text:"The day before, split and scrape the vanilla beans into the cold milk and cream. Cover and cold-infuse 24h in the fridge. This is what gives 3× the aroma of a hot infusion.",timer:0},
+      {title:"Heat the dairy",text:"Bring the infused milk and cream up to a simmer over medium heat.",timer:0},
+      {title:"Whiten the yolks",text:"Whisk the yolks, sugar and cornstarch together until pale and smooth.",timer:0},
+      {title:"Cook to 183°F",text:"Pour the hot liquid over the yolk mix, whisk, return to the pan and cook to <span class='temp'>84°C / 183°F</span>, stirring constantly until thickened.",timer:0},
+      {title:"Add gelatin off heat",text:"Off the heat, add the bloomed gelatin and stir until fully dissolved.",timer:0},
+      {title:"Blend 3 min",text:"Blend with an immersion blender for 3 minutes for a perfectly smooth, glossy emulsion.",timer:180},
+      {title:"Pour & contact-wrap",text:"Pour immediately into your mold or container and press plastic wrap onto the surface.",timer:0},
+      {title:"Chill 6h minimum",text:"Refrigerate at <span class='temp'>4°C / 39°F</span> for at least 6 hours before use.",timer:0},
+    ],
+    notes:"Accuracy on the 183°F cook is everything. Pull it too early and it stays loose; too far and it scrambles.\n\nThe immersion blender, not the whisk, is what creates the glassy texture.\n\nUse for: Tarts, entremets, inserts, verrines."
+  },
+  {
+    num:"02", title:"Milk Chocolate Whipped Ganache", origin:"Replaces dense classic ganache", tag:"Ganache",
+    desc:"Cloud-like, melts on the palate, holds in the bag 48h.",
+    fullDesc:"The real whipped ganache of top chefs. Cloud-like texture, melts on the palate, holds in the piping bag for 48h.",
+    yield:"1.3 lb",
+    ingredients:[
+      {name:"Valrhona Jivara 40% milk chocolate",amount:7,unit:"oz"},
+      {name:"35% cream, hot",amount:0.4,unit:"cup"},
+      {name:"Glucose",amount:1,unit:"tbsp"},
+      {name:"Unsalted butter",amount:1.5,unit:"tbsp"},
+      {name:"35% cream, cold (next day)",amount:1.25,unit:"cup"},
+    ],
+    steps:[
+      {title:"Melt the chocolate",text:"Melt the milk chocolate gently — microwave in pulses or over a bain-marie.",timer:0},
+      {title:"Emulsify in 3 additions",text:"Heat the hot cream with the glucose. Pour over the chocolate in 3 additions, emulsifying with a spatula in small circles from the center each time.",timer:0},
+      {title:"Add the butter",text:"Add the butter once the mix is at <span class='temp'>35°C / 95°F</span> and blend smooth.",timer:0},
+      {title:"Add cold cream & wrap",text:"Stir in the cold cream. Press plastic wrap onto the surface.",timer:0},
+      {title:"Rest 12h minimum",text:"Rest in the fridge a minimum of 12 hours (overnight). Never skip this — it builds the emulsion structure.",timer:0},
+      {title:"Whip at medium speed",text:"Whip at medium speed only, until you reach a firm mousse texture. Never whip fast or it will break.",timer:0},
+    ],
+    notes:"Golden rule: never whip at high speed, never rest under 12h.\n\nUse for: Piping, layered cakes, entremets."
+  },
+  {
+    num:"03", title:"Italian Meringue Buttercream", origin:"Replaces American / Russian", tag:"Butter",
+    desc:"The only buttercream that never breaks or over-sweetens.",
+    fullDesc:"The only buttercream that never breaks, never tastes too sweet, and pipes to the millimeter.",
+    yield:"1.75 lb",
+    ingredients:[
+      {name:"Egg whites",amount:4,unit:""},
+      {name:"Sugar",amount:8.5,unit:"oz"},
+      {name:"Water",amount:4,unit:"tbsp"},
+      {name:"Butter at 68°F, tempered (≈3.5 sticks)",amount:14,unit:"oz"},
+    ],
+    steps:[
+      {title:"Cook the syrup to 250°F",text:"Combine sugar and water in a pan and cook to <span class='temp'>121°C / 250°F</span>.",timer:0},
+      {title:"Whip the whites",text:"Meanwhile, whip the egg whites to a foamy soft peak.",timer:0},
+      {title:"Stream in the syrup",text:"Stream the hot syrup down the side of the bowl onto the whipping whites.",timer:0},
+      {title:"Whip until cool",text:"Keep whipping until the bowl is completely cool, around <span class='temp'>25°C / 77°F</span>. Don't rush — adding butter to a warm meringue melts it.",timer:0},
+      {title:"Add the butter piece by piece",text:"Add the tempered butter in small pieces, one at a time, at medium speed.",timer:0},
+      {title:"Whip smooth & glossy",text:"Whip until smooth and glossy. If it looks broken: torch the bowl for 2 seconds and re-whip — it always comes back.",timer:0},
+    ],
+    notes:"Butter at exactly 68°F is the whole game. Too cold = it breaks; too warm = it soups.\n\nUse for: Layer cakes, petit fours, competition work."
+  },
+  {
+    num:"04", title:"Mascarpone Chantilly", origin:"Replaces classic chantilly", tag:"Cream",
+    desc:"48h hold without gelatin, velvety, deep milky flavor.",
+    fullDesc:"48h hold with no gelatin, velvety texture, deep milky flavor.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"35% cream, very cold",amount:1.25,unit:"cup"},
+      {name:"Mascarpone",amount:5.3,unit:"oz"},
+      {name:"Powdered sugar, sifted",amount:4.5,unit:"tbsp"},
+      {name:"Natural vanilla extract",amount:1,unit:"tsp"},
+    ],
+    steps:[
+      {title:"Loosen the mascarpone",text:"Loosen the mascarpone alone with a whisk until smooth.",timer:0},
+      {title:"Add cold cream gradually",text:"Gradually add the very cold cream while whisking, a little at a time.",timer:0},
+      {title:"Sugar & vanilla",text:"Add the sifted powdered sugar and the vanilla.",timer:0},
+      {title:"Whip to a firm peak",text:"Whip at medium speed to a firm bird's-beak peak. Never whip fast or it grains.",timer:0},
+    ],
+    notes:"Everything must be cold — bowl, whisk, cream. Mascarpone gives the hold that gelatin normally would.\n\nUse for: Piped décor, vacherin, fraisier, number cake."
+  },
+  {
+    num:"05", title:"Emulsified Lemon Crémeux", origin:"Pierre Hermé technique", tag:"Fruit",
+    desc:"No curdled effect, smooth as butter, mirror gloss.",
+    fullDesc:"The Pierre Hermé method — no curdled effect, smooth as butter, mirror gloss, controlled acidity.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Fresh lemon juice",amount:0.4,unit:"cup"},
+      {name:"Zest of untreated lemons",amount:3,unit:""},
+      {name:"Whole eggs (large)",amount:3,unit:""},
+      {name:"Sugar",amount:5.3,unit:"oz"},
+      {name:"Cold unsalted butter, cubed (≈1.3 sticks)",amount:5.3,unit:"oz"},
+    ],
+    steps:[
+      {title:"Zest into the sugar",text:"Zest the lemons directly onto the sugar and rub together to release the oils.",timer:0},
+      {title:"Combine & cook to 181°F",text:"Mix the lemon juice, eggs and zested sugar. Cook to <span class='temp'>83°C / 181°F</span>, stirring constantly.",timer:0},
+      {title:"Cool & add butter",text:"Remove from heat and let it drop to <span class='temp'>60°C / 140°F</span>, then add the cold cubed butter.",timer:0},
+      {title:"Blend 3 min (no air)",text:"Blend with an immersion blender for 3 minutes without lifting the head, so you don't whip in air. This builds the emulsion.",timer:180},
+      {title:"Pour & chill 3h",text:"Pour, contact-wrap, and refrigerate at <span class='temp'>4°C / 39°F</span> for at least 3 hours.",timer:0},
+    ],
+    notes:"The blender is what makes it. Without it, the butter separates.\n\nUse for: Tarts, entremets, inserts."
+  },
+  {
+    num:"06", title:"Emulsified Dark Chocolate Mousse", origin:"No raw egg", tag:"Mousse",
+    desc:"100% food-safe, silky, maximum chocolate intensity.",
+    fullDesc:"Totally food-safe (no raw egg), silky texture, maximum chocolate intensity.",
+    yield:"1.3 lb",
+    ingredients:[
+      {name:"Valrhona Guanaja 70% dark chocolate",amount:7,unit:"oz"},
+      {name:"35% cream, hot",amount:0.65,unit:"cup"},
+      {name:"35% cream, cold-whipped to a soft foam",amount:1.5,unit:"cup"},
+    ],
+    steps:[
+      {title:"Melt the chocolate",text:"Melt the dark chocolate gently.",timer:0},
+      {title:"Emulsify with hot cream",text:"Pour the hot cream over it in 3 additions, emulsifying with a spatula each time.",timer:0},
+      {title:"Cool to 95°F",text:"Let the mix cool to <span class='temp'>35°C / 95°F</span> before the next step, or the cream will deflate.",timer:0},
+      {title:"Fold in the whipped cream",text:"Fold in the soft-whipped cream in 2 additions — keep it foamy, not stiff.",timer:0},
+      {title:"Mold & freeze 2h",text:"Pour immediately into rings or molds and freeze for at least 2 hours.",timer:0},
+    ],
+    notes:"Soft foam, not stiff peaks — over-whipped cream gives a grainy, dense mousse.\n\nUse for: Entremets, plated desserts, individual molds."
+  },
+  {
+    num:"07", title:"Brown Butter Mousseline", origin:"Replaces classic mousseline", tag:"Butter",
+    desc:"Brown butter depth. The mousseline of MOF-level fraisiers.",
+    fullDesc:"Brown butter brings an aromatic depth regular butter can't. The mousseline of MOF-level fraisiers.",
+    yield:"1.5 lb",
+    ingredients:[
+      {name:"Vanilla crémeux (recipe #01)",amount:14,unit:"oz"},
+      {name:"Clarified brown butter, cooled to 68°F",amount:7,unit:"oz"},
+      {name:"60% almond praline (optional)",amount:1.75,unit:"oz"},
+    ],
+    steps:[
+      {title:"Make the brown butter",text:"Cook the butter to a beurre noisette — golden with a nutty aroma.",timer:0},
+      {title:"Strain & cool to 68°F",text:"Strain through a fine chinois and cool to <span class='temp'>20°C / 68°F</span>.",timer:0},
+      {title:"Aerate the butter",text:"Whip the brown butter until it lightens slightly in color.",timer:0},
+      {title:"Fold into the crémeux",text:"Gradually fold it into the vanilla crémeux, also tempered to <span class='temp'>20°C / 68°F</span>. Both must be the same temperature.",timer:0},
+      {title:"Whip to pipeable",text:"Whip the whole thing together until light and pipeable.",timer:0},
+    ],
+    notes:"Temperature matching at 68°F is the trick — a cold crémeux against warm butter will split.\n\nUse for: Fraisier, layered cakes, competition."
+  },
+  {
+    num:"08", title:"Stable Pipeable Caramel", origin:"Replaces liquid salted caramel", tag:"Caramel",
+    desc:"Pipes cleanly, doesn't run, stays supple cold.",
+    fullDesc:"Pipes cleanly, doesn't run, stays supple when cold — high-end confection texture.",
+    yield:"14 oz",
+    ingredients:[
+      {name:"Sugar",amount:5.3,unit:"oz"},
+      {name:"Glucose",amount:2,unit:"tbsp"},
+      {name:"35% cream, hot",amount:0.7,unit:"cup"},
+      {name:"Unsalted butter",amount:3.5,unit:"tbsp"},
+      {name:"Fleur de sel",amount:0.5,unit:"tsp"},
+    ],
+    steps:[
+      {title:"Dry caramel to 347°F",text:"Dry-cook the sugar and glucose (no water) to a deep amber caramel at <span class='temp'>175°C / 347°F</span>.",timer:0},
+      {title:"Deglaze with hot cream",text:"Deglaze carefully with the hot cream, in stages, to stop the cooking. Stand back — it spatters.",timer:0},
+      {title:"Re-cook to 226°F",text:"Cook again to <span class='temp'>108°C / 226°F</span>.",timer:0},
+      {title:"Butter & salt",text:"Off the heat, stir in the cubed butter and the fleur de sel.",timer:0},
+      {title:"Blend & cool",text:"Blend smooth, then cool to room temperature. Pipe directly or store up to 2 weeks refrigerated.",timer:0},
+    ],
+    notes:"The 226°F second cook is what gives the pipeable hold — without it you get runny sauce.\n\nUse for: Tarts, entremets inserts, plated desserts."
+  },
+  {
+    num:"09", title:"Grand Cru Coffee Bavarois", origin:"Light contemporary version", tag:"Bavarois",
+    desc:"Nearly airborne, intense coffee aroma from cold brewing.",
+    fullDesc:"Forget heavy bavarois — this one is nearly airborne, with intense coffee aroma from cold brewing.",
+    yield:"1.3 lb",
+    ingredients:[
+      {name:"Whole milk",amount:0.85,unit:"cup"},
+      {name:"Coarsely ground specialty coffee (18h cold brew)",amount:1.4,unit:"oz"},
+      {name:"Egg yolks (large)",amount:3,unit:""},
+      {name:"Sugar",amount:1.75,unit:"oz"},
+      {name:"200-bloom gelatin",amount:2.5,unit:"sheets"},
+      {name:"35% cream, soft-whipped",amount:1.25,unit:"cup"},
+    ],
+    steps:[
+      {title:"Cold-brew 18h",text:"The day before, steep the ground coffee in the cold milk and cold-brew 18h in the fridge.",timer:0},
+      {title:"Strain",text:"Strain out the coffee grounds thoroughly.",timer:0},
+      {title:"Cook anglaise to 180°F",text:"Cook the milk with the yolks and sugar into an anglaise at <span class='temp'>82°C / 180°F</span>.",timer:0},
+      {title:"Add gelatin off heat",text:"Off the heat, stir in the squeezed bloomed gelatin until dissolved.",timer:0},
+      {title:"Cool to 77°F",text:"Cool the base to <span class='temp'>25°C / 77°F</span> — fold cream in any hotter and it deflates.",timer:0},
+      {title:"Fold cream & set 4h",text:"Fold in the soft-whipped cream, pour immediately, and set 4 hours in the fridge.",timer:0},
+    ],
+    notes:"Cold brewing pulls aroma without bitterness — a hot infusion can't match it.\n\nUse for: Entremets, verrines, plated desserts."
+  },
+  {
+    num:"10", title:"Homemade Fruity Praline", origin:"Almonds + Piedmont hazelnuts", tag:"Praline",
+    desc:"Nothing like industrial. Texture, depth, controlled bitterness.",
+    fullDesc:"Homemade praline has nothing to do with industrial. Texture, depth, controlled bitterness.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Blanched almonds",amount:5.3,unit:"oz"},
+      {name:"Piedmont hazelnuts, toasted",amount:5.3,unit:"oz"},
+      {name:"Sugar",amount:5.3,unit:"oz"},
+      {name:"Water",amount:2.5,unit:"tbsp"},
+      {name:"Fleur de sel",amount:0.3,unit:"tsp"},
+    ],
+    steps:[
+      {title:"Cook syrup to 250°F",text:"Cook the sugar and water to <span class='temp'>121°C / 250°F</span>.",timer:0},
+      {title:"Sand the nuts",text:"Pour over the nuts and stir/massage until the sugar recrystallizes and turns sandy white.",timer:0},
+      {title:"Caramelize to amber",text:"Return to the heat and caramelize until amber, stirring.",timer:0},
+      {title:"Cool completely",text:"Spread on a silpat and cool completely before blending.",timer:0},
+      {title:"Blend 10 min to a paste",text:"Blend in a food processor, building speed gradually for about 10 minutes, until you get a glossy liquid paste. Store airtight.",timer:600},
+    ],
+    notes:"Sanding then re-caramelizing builds the depth and controlled bitterness. Blend patiently — the nuts must release their oil.\n\nUse for: Fillings, mousseline, ganache, base ingredient."
+  },
+  {
+    num:"11", title:"Modern Chiboust", origin:"Italian meringue + crémeux", tag:"Aerated",
+    desc:"Holds 24h, torches beautifully, cold-soufflé texture.",
+    fullDesc:"Classic chiboust collapses. This one holds 24h, torches beautifully, cold-soufflé texture.",
+    yield:"1.5 lb",
+    ingredients:[
+      {name:"Hot vanilla crémeux (recipe #01, no gelatin)",amount:12,unit:"oz"},
+      {name:"Hot Italian meringue (4 whites / 7 oz cooked sugar)",amount:10.5,unit:"oz"},
+      {name:"200-bloom gelatin (into hot crémeux)",amount:2,unit:"sheets"},
+    ],
+    steps:[
+      {title:"Make the crémeux",text:"Make the vanilla crémeux (recipe #01) and keep it hot.",timer:0},
+      {title:"Stir in gelatin",text:"Off the heat, stir the bloomed gelatin into the hot crémeux.",timer:0},
+      {title:"Make Italian meringue",text:"Make a fresh Italian meringue and have it ready while still warm.",timer:0},
+      {title:"Fold at 104°F",text:"When the crémeux is at <span class='temp'>40°C / 104°F</span>, fold in the meringue in 3 additions.",timer:0},
+      {title:"Pour & freeze 4h",text:"Pour immediately and freeze 4 hours.",timer:0},
+      {title:"Torch to order",text:"Torch with a blowtorch to order, just before serving.",timer:0},
+    ],
+    notes:"Both components must be warm when combined — fold a cold meringue into hot crémeux and it deflates.\n\nUse for: Paris-Brest, Saint-Honoré, plated desserts."
+  },
+  {
+    num:"12", title:"Tonka Bean Grand Cru Anglaise", origin:"Entremets & ice cream base", tag:"Base",
+    desc:"Tonka replaces weak vanilla. 3× more intense aroma.",
+    fullDesc:"Tonka bean replaces weak vanilla. Cold infusion gives 3× the aroma intensity.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Whole milk",amount:1,unit:"cup"},
+      {name:"35% cream",amount:0.4,unit:"cup"},
+      {name:"Tonka bean, grated (12h cold infusion)",amount:1,unit:""},
+      {name:"Egg yolks (large)",amount:5,unit:""},
+      {name:"Sugar",amount:2.8,unit:"oz"},
+    ],
+    steps:[
+      {title:"Cold-infuse 12h",text:"Grate the tonka into the cold milk and cream and cold-infuse 12h.",timer:0},
+      {title:"Heat the liquid",text:"Heat the infused milk and cream.",timer:0},
+      {title:"Whiten & combine",text:"Whisk the yolks and sugar pale, then pour the hot liquid over them.",timer:0},
+      {title:"Cook to 180°F (nappe)",text:"Return to the heat and cook to <span class='temp'>82°C / 180°F</span> — nappe stage, it coats the back of a spoon.",timer:0},
+      {title:"Strain & ice-bath",text:"Strain through a chinois and cool fast over an ice bath. Use as an ice cream base, sauce, or bavarois base.",timer:0},
+    ],
+    notes:"Grate tonka sparingly — it's potent and slightly coumarin-bitter if overdone.\n\nUse for: Ice cream base, dessert sauce, bavarois base."
+  },
+  {
+    num:"13", title:"Ivory Vanilla Whipped Ganache", origin:"The competition reference", tag:"Ganache",
+    desc:"Cloud texture, deep vanilla, pearlescent white.",
+    fullDesc:"The signature whipped ganache of competition plated desserts. Cloud texture, deep vanilla, pearlescent white.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Valrhona Ivoire 35% white chocolate",amount:5.3,unit:"oz"},
+      {name:"35% cream, hot",amount:0.4,unit:"cup"},
+      {name:"Tahiti vanilla beans, scraped",amount:2,unit:""},
+      {name:"35% cream, cold",amount:1.2,unit:"cup"},
+    ],
+    steps:[
+      {title:"Infuse vanilla 20 min",text:"Infuse the scraped vanilla in the hot cream for 20 minutes.",timer:1200},
+      {title:"Emulsify in 3 additions",text:"Pour over the melted white chocolate in 3 additions, emulsifying each time.",timer:0},
+      {title:"Add cold cream & wrap",text:"Stir in the cold cream and press plastic wrap onto the surface.",timer:0},
+      {title:"Rest 12h",text:"Rest in the fridge 12 hours.",timer:0},
+      {title:"Whip to glossy mousse",text:"Whip at medium speed to a firm, glossy mousse.",timer:0},
+    ],
+    notes:"White chocolate is delicate — keep the cream below scald so the ganache stays pearly white.\n\nUse for: Plated desserts, competition, tarts."
+  },
+  {
+    num:"14", title:"Brown Butter Almond Cream", origin:"Replaces frangipane", tag:"Bake",
+    desc:"Moist, aromatic, never grainy. Bakes inside tarts.",
+    fullDesc:"Classic frangipane is dry and bland. This one is moist, aromatic, never grainy.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Brown butter, cooled to 68°F (≈1 stick)",amount:4,unit:"oz"},
+      {name:"Powdered sugar",amount:4,unit:"oz"},
+      {name:"Almond flour, toasted 15 min at 320°F",amount:4,unit:"oz"},
+      {name:"Whole eggs (2 eggs + 1 yolk)",amount:4.2,unit:"oz"},
+      {name:"Cornstarch",amount:2,unit:"tbsp"},
+      {name:"60% almond praline (recommended)",amount:1.4,unit:"oz"},
+    ],
+    steps:[
+      {title:"Cream butter & sugar",text:"Cream the cooled brown butter with the powdered sugar.",timer:0},
+      {title:"Add eggs one by one",text:"Add the eggs one at a time, mixing in between each.",timer:0},
+      {title:"Fold in dry ingredients",text:"Fold in the sifted toasted almond flour and the cornstarch.",timer:0},
+      {title:"Add praline",text:"Add the praline and mix to a smooth cream.",timer:0},
+      {title:"Pipe & bake 18–22 min",text:"Pipe into raw tart shells and bake at <span class='temp'>170°C / 340°F</span> for 18–22 minutes. It must stay moist in the center.",timer:1200},
+    ],
+    notes:"Toasting the almond flour first is what kills the raw-frangipane flatness.\n\nUse for: Tarts, galette, croissant filling."
+  },
+  {
+    num:"15", title:"Passion-Mango Crémeux Insert", origin:"Contemporary entremets insert", tag:"Fruit",
+    desc:"Exotic crème brûlée texture, fresh acidity, solar color.",
+    fullDesc:"Replaces all over-set gelatin inserts. Exotic crème brûlée texture, fresh acidity, solar color.",
+    yield:"1.1 lb",
+    ingredients:[
+      {name:"Passion fruit purée",amount:0.5,unit:"cup"},
+      {name:"Alphonso mango purée",amount:0.33,unit:"cup"},
+      {name:"Lime juice",amount:1.5,unit:"tbsp"},
+      {name:"Whole eggs",amount:4.2,unit:"oz"},
+      {name:"Sugar",amount:2.8,unit:"oz"},
+      {name:"Cold unsalted butter, cubed",amount:3.5,unit:"oz"},
+      {name:"200-bloom gelatin (minimum)",amount:1,unit:"sheet"},
+    ],
+    steps:[
+      {title:"Heat the purées",text:"Heat the passion and mango purées with the lime juice.",timer:0},
+      {title:"Whiten & combine",text:"Whisk the eggs and sugar pale, then pour the hot purée over them.",timer:0},
+      {title:"Cook to 181°F",text:"Return to the heat and cook to <span class='temp'>83°C / 181°F</span>.",timer:0},
+      {title:"Add gelatin off heat",text:"Off the heat, stir in the bloomed gelatin.",timer:0},
+      {title:"Cool & blend butter 3 min",text:"Cool to <span class='temp'>40°C / 104°F</span>, then blend in the cold cubed butter with an immersion blender for 3 minutes.",timer:180},
+      {title:"Mold & freeze 4h",text:"Pour into your insert mold and freeze at least 4 hours.",timer:0},
+    ],
+    notes:"Only 1 sheet of gelatin — just enough to unmold frozen, never \"plastic.\"\n\nUse for: Entremets inserts, verrines, tarts."
+  },
+];
+
+// ── STATE ──
+let currentRecipe = 0, currentServings = 1, activeStep = 0, stepDone = [], timers = {};
+
+function buildIndex() {
+  const grid = document.getElementById('recipe-grid');
+  grid.innerHTML = RECIPES.map((r, i) => `
+    <div class="recipe-card" onclick="showRecipe(${i})">
+      <div class="card-num">${r.num}</div>
+      <div class="card-title">${r.title}</div>
+      <div class="card-origin">${r.origin}</div>
+      <div class="card-desc">${r.desc}</div>
+      <span class="card-tag">${r.tag}</span>
+      <span class="card-arrow">→</span>
+    </div>
+  `).join('');
+}
+
+function showIndex() {
+  stopAllTimers();
+  document.getElementById('index-view').style.display = 'block';
+  document.getElementById('detail-view').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function showRecipe(idx) {
+  currentRecipe = idx;
+  currentServings = 1;
+  activeStep = 0;
+  stepDone = new Array(RECIPES[idx].steps.length).fill(false);
+  timers = {};
+  const r = RECIPES[idx];
+  document.getElementById('d-num').textContent = `Recipe ${r.num} / 15 — yields ${r.yield}`;
+  document.getElementById('d-title').textContent = r.title;
+  document.getElementById('d-desc').textContent = r.fullDesc;
+  renderIngredients();
+  renderNotes();
+  renderSteps();
+  updateNav();
+  document.getElementById('index-view').style.display = 'none';
+  document.getElementById('detail-view').style.display = 'block';
+  document.getElementById('servings-val').textContent = 1;
+  window.scrollTo(0, 0);
+}
+
+function renderIngredients() {
+  const r = RECIPES[currentRecipe];
+  document.getElementById('ing-list').innerHTML = r.ingredients.map(ing => {
+    const qty = ing.unit ? `${Math.round(ing.amount * currentServings * 10) / 10} ${ing.unit}` : `× ${Math.round(ing.amount * currentServings * 10) / 10}`;
+    return `<li class="ingredient-item">
+      <span class="ing-name">${ing.name}</span>
+      <span class="ing-amount">${qty}</span>
+    </li>`;
+  }).join('');
+}
+
+function renderNotes() {
+  const r = RECIPES[currentRecipe];
+  const box = document.getElementById('notes-box');
+  const p = document.getElementById('notes-text');
+  if (r.notes) {
+    p.innerHTML = r.notes.replace(/\n\n/g, '<br><br>');
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+
+function changeServings(delta) {
+  currentServings = Math.max(1, Math.min(20, currentServings + delta));
+  document.getElementById('servings-val').textContent = currentServings;
+  renderIngredients();
+}
+
+function renderSteps() {
+  const r = RECIPES[currentRecipe];
+  const container = document.getElementById('steps-list');
+  container.innerHTML = r.steps.map((s, i) => {
+    const isDone = stepDone[i];
+    const isActive = i === activeStep;
+    const timerHTML = s.timer > 0 ? buildTimerHTML(i, s.timer) : '';
+    return `
+      <div class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''}" id="step-${i}">
+        <div class="step-header" onclick="toggleStep(${i})">
+          <div class="step-num">${isDone ? '✓' : i + 1}</div>
+          <div class="step-title-text">${s.title}</div>
+          ${s.timer > 0 ? `<span class="timer-badge">⏱ ${formatTime(s.timer)}</span>` : ''}
+        </div>
+        <div class="step-body">
+          <p>${s.text}</p>
+          ${timerHTML}
+          <button class="step-done-btn" onclick="markDone(${i})">${isDone ? '↩ Undo' : '✓ Step done'}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildTimerHTML(stepIdx, totalSec) {
+  return `
+    <div class="timer-section" id="timer-section-${stepIdx}">
+      <div class="timer-label">Timer</div>
+      <div class="timer-display" id="timer-display-${stepIdx}">${formatTime(totalSec)}</div>
+      <div class="timer-controls">
+        <button class="timer-btn primary" onclick="startTimer(${stepIdx}, ${totalSec})">▶ Start</button>
+        <button class="timer-btn" onclick="pauseTimer(${stepIdx})">⏸ Pause</button>
+        <button class="timer-btn danger" onclick="resetTimer(${stepIdx}, ${totalSec})">↺ Reset</button>
+      </div>
+      <div class="timer-progress">
+        <div class="timer-progress-bar" id="timer-bar-${stepIdx}"></div>
+      </div>
+    </div>
+  `;
+}
+
+function toggleStep(i) { activeStep = i; renderSteps(); }
+
+function markDone(i) {
+  stepDone[i] = !stepDone[i];
+  if (stepDone[i] && i < RECIPES[currentRecipe].steps.length - 1) activeStep = i + 1;
+  renderSteps();
+  if (stepDone[i]) showToast('✓ Step ' + (i + 1) + ' complete');
+}
+
+function formatTime(sec) {
+  if (sec >= 3600) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return `${h}h${m.toString().padStart(2, '0')}`;
+  }
+  return `${Math.floor(sec/60).toString().padStart(2,'0')}:${(sec%60).toString().padStart(2,'0')}`;
+}
+
+function startTimer(stepIdx, totalSec) {
+  if (timers[stepIdx]?.interval) clearInterval(timers[stepIdx].interval);
+  const startRemaining = timers[stepIdx]?.remaining ?? totalSec;
+  timers[stepIdx] = { remaining: startRemaining, total: totalSec, interval: null };
+  timers[stepIdx].interval = setInterval(() => {
+    timers[stepIdx].remaining--;
+    const display = document.getElementById(`timer-display-${stepIdx}`);
+    const bar = document.getElementById(`timer-bar-${stepIdx}`);
+    if (display) display.textContent = formatTime(timers[stepIdx].remaining);
+    if (bar) bar.style.width = ((totalSec - timers[stepIdx].remaining) / totalSec * 100) + '%';
+    if (timers[stepIdx].remaining <= 0) {
+      clearInterval(timers[stepIdx].interval);
+      if (display) display.textContent = '00:00';
+      if (bar) bar.style.width = '100%';
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [0, 200, 400].forEach(delay => setTimeout(() => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.3);
+        }, delay));
+      } catch(e) {}
+      showToast('⏱ Timer done — Step ' + (stepIdx + 1));
+    }
+  }, 1000);
+}
+
+function pauseTimer(stepIdx) {
+  if (timers[stepIdx]?.interval) { clearInterval(timers[stepIdx].interval); timers[stepIdx].interval = null; }
+}
+
+function resetTimer(stepIdx, totalSec) {
+  pauseTimer(stepIdx);
+  timers[stepIdx] = { remaining: totalSec, total: totalSec, interval: null };
+  const display = document.getElementById(`timer-display-${stepIdx}`);
+  const bar = document.getElementById(`timer-bar-${stepIdx}`);
+  if (display) display.textContent = formatTime(totalSec);
+  if (bar) bar.style.width = '0%';
+}
+
+function stopAllTimers() {
+  Object.keys(timers).forEach(k => { if (timers[k]?.interval) clearInterval(timers[k].interval); });
+  timers = {};
+}
+
+function navigateRecipe(dir) {
+  const next = currentRecipe + dir;
+  if (next >= 0 && next < RECIPES.length) showRecipe(next);
+}
+
+function updateNav() {
+  document.getElementById('prev-btn').disabled = currentRecipe === 0;
+  document.getElementById('next-btn').disabled = currentRecipe === RECIPES.length - 1;
+}
+
+let toastTimeout;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+buildIndex();
+</script>
+</body>
+</html>
